@@ -27,7 +27,6 @@ def convert_to_png(input_path, output_path):
     """
     try:
         with Image.open(input_path) as img:
-            # Convert to a sensible mode for PNG
             if img.mode in ("P", "LA", "RGBA", "RGBa"):
                 img = img.convert("RGBA")
             else:
@@ -50,7 +49,6 @@ def clean_and_convert_to_png(input_path, output_path):
             new_image = Image.new(img.mode, img.size)
             new_image.putdata(data)
 
-            # Convert to PNG-safe mode
             if new_image.mode in ("P", "LA", "RGBA", "RGBa"):
                 new_image = new_image.convert("RGBA")
             else:
@@ -79,11 +77,10 @@ def process_folder(input_folder, output_folder, mode):
             src_path = os.path.join(root, file)
             name, _ext = os.path.splitext(file)
 
-            # Decide output filename based on mode
             if mode == 'clean':
-                dest_file = file  # keep original extension
+                dest_file = file 
             else:
-                dest_file = name + '.png'  # force PNG
+                dest_file = name + '.png'  
 
             dest_path = os.path.join(dest_root, dest_file)
 
